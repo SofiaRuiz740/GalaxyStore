@@ -1,95 +1,32 @@
 import { Link } from "react-router-dom"
-import {
-  ArrowRight,
-  Gamepad2,        // Consola (Xbox / PlayStation)
-  Monitor,         // PC
-  Laptop,          // Switch (portátil)
-  User,            // Un jugador
-  Users,           // Multijugador
-  Crosshair,       // Shooter
-  Swords,          // RPG
-  Car,             // Carreras
-  Trophy,          // Deportes
-  Brain,           // Estrategia
-  Sparkles,        // Indie
-} from "lucide-react"
 
-// Tarjeta reutilizable
-function ExploreCard({ label, to, icon, withArrow = false, variant = "default" }) {
-  return (
-    <Link to={to} className={`card card-${variant}`}>
-      <div className="card-content">
-        <span className="card-icon">{icon}</span>
-        <h4 className="card-label">{label}</h4>
-      </div>
-
-      {withArrow && (
-        <div className="card-arrow">
-          <ArrowRight size={20} />
-        </div>
-      )}
-    </Link>
-  )
-}
-
-// Plataformas
-const platforms = [
-  { label: "Xbox", to: "/productos?plataforma=xbox", icon: <Gamepad2 size={42} />, variant: "platform" },
-  { label: "PlayStation", to: "/productos?plataforma=playstation", icon: <Gamepad2 size={42} />, variant: "platform" },
-  { label: "PC", to: "/productos?plataforma=pc", icon: <Monitor size={42} />, variant: "platform" },
-  { label: "Nintendo Switch", to: "/productos?plataforma=switch", icon: <Laptop size={42} />, variant: "platform" },
+const categories = [
+  { id: "accion", label: "Acción", type: "genero" },
+  { id: "aventura", label: "Aventura", type: "genero" },
+  { id: "rpg", label: "RPG", type: "genero" },
+  { id: "pc", label: "PC", type: "plataforma" },
+  { id: "xbox", label: "Xbox", type: "plataforma" },
+  { id: "playstation", label: "PlayStation", type: "plataforma" },
+  { id: "indie", label: "Indie", type: "categoria" },
+  { id: "deportes", label: "Deportes", type: "categoria" },
 ]
 
-// Modos
-const modes = [
-  { label: "Un jugador", to: "/productos?modo=un-jugador", icon: <User size={42} />, variant: "mode" },
-  { label: "Multijugador", to: "/productos?modo=multijugador", icon: <Users size={42} />, variant: "mode" },
-]
-
-// Géneros
-const genres = [
-  { label: "Shooter", to: "/productos?genero=shooter", icon: <Crosshair size={42} />, variant: "genre" },
-  { label: "RPG", to: "/productos?genero=rpg", icon: <Swords size={42} />, variant: "genre" },
-  { label: "Carreras", to: "/productos?genero=carreras", icon: <Car size={42} />, variant: "genre" },
-  { label: "Deportes", to: "/productos?genero=deportes", icon: <Trophy size={42} />, variant: "genre" },
-  { label: "Estrategia", to: "/productos?genero=estrategia", icon: <Brain size={42} />, variant: "genre" },
-  { label: "Indie", to: "/productos?genero=indie", icon: <Sparkles size={42} />, variant: "genre" },
-]
-
-// Componente principal
 export default function ExploreCategories() {
   return (
-    <section className="explore">
-      <h2 className="explore-title">Explorar</h2>
-
-      {/* Plataformas */}
-      <div className="explore-section">
-        <h3 className="explore-subtitle">Plataformas</h3>
-        <div className="explore-grid grid-4">
-          {platforms.map((p) => (
-            <ExploreCard key={p.label} {...p} />
-          ))}
-        </div>
-      </div>
-
-      {/* Modos */}
-      <div className="explore-section">
-        <h3 className="explore-subtitle">Modos de juego</h3>
-        <div className="explore-grid grid-2">
-          {modes.map((m) => (
-            <ExploreCard key={m.label} {...m} withArrow />
-          ))}
-        </div>
-      </div>
-
-      {/* Géneros */}
-      <div className="explore-section">
-        <h3 className="explore-subtitle">Géneros</h3>
-        <div className="explore-grid grid-3">
-          {genres.map((g) => (
-            <ExploreCard key={g.label} {...g} withArrow />
-          ))}
-        </div>
+    <section className="my-20 px-4 max-w-7xl mx-auto">
+      <h3 className="text-3xl font-bold mb-6 bg-gradient-to-r from-green-400 to-emerald-600 bg-clip-text text-transparent">
+        Explorar
+      </h3>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        {categories.map((c) => (
+          <Link
+            key={c.id}
+            to={`/productos?${c.type}=${encodeURIComponent(c.label)}`}
+            className="p-4 rounded-xl bg-gray-800/40 border border-white/10 hover:bg-gray-800/60 transition text-center"
+          >
+            {c.label}
+          </Link>
+        ))}
       </div>
     </section>
   )

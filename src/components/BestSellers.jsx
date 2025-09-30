@@ -1,6 +1,7 @@
 "use client";
 
-import { Layers, Award, Star } from "lucide-react";
+import { Award, Star } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function ProductCard({ product, rank }) {
   const proIcons = [
@@ -10,9 +11,10 @@ function ProductCard({ product, rank }) {
   ];
 
   return (
-    // ⬇️ Aquí está el borde eléctrico animado
-    <div className="rounded-xl p-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 animate-borderMove">
-      {/* Interior oscuro */}
+    <Link
+      to={`/producto/${product.id}`}
+      className="block rounded-xl p-[2px] bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 animate-borderMove"
+    >
       <div className="rounded-xl bg-[#0F172A] overflow-hidden shadow-sm hover:shadow-lg transition">
         {/* Imagen */}
         <div className="relative w-full h-40 overflow-hidden">
@@ -27,17 +29,15 @@ function ProductCard({ product, rank }) {
           </div>
         </div>
 
-        {/* Texto + botón */}
+        {/* Texto */}
         <div className="p-4 text-center">
           <h3 className="text-[15px] font-semibold text-white min-h-[40px]">
             {product.name}
           </h3>
-          <button className="mt-3 w-full px-3 py-2 rounded-md text-sm font-medium text-white bg-blue-500 hover:bg-blue-400 transition-colors">
-            Ver producto
-          </button>
+          <p className="text-sm text-gray-300 mt-2">${product.price.toFixed(2)}</p>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -48,31 +48,16 @@ export default function BestSellers({ products = [] }) {
     <section className="my-16 px-4 max-w-7xl mx-auto">
       {/* Título */}
       <div className="mb-10 text-center">
-        <div className="flex items-center justify-center gap-3 mb-3">
-          <div className="inline-flex items-center justify-center rounded-xl bg-white/10 border border-white/20 p-2">
-            <Layers className="w-9 h-9 text-blue-400" />
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-400">
-            Más vendidos
-          </h2>
-        </div>
-        <p className="text-slate-300 text-sm sm:text-base">
-          Una selección destacada de nuestro catálogo
-        </p>
+        <h2 className="text-3xl font-bold text-white">Más vendidos</h2>
+        <p className="text-gray-400">Los favoritos de la comunidad</p>
       </div>
 
-      {/* Tarjetas centradas */}
-      <div className="flex flex-wrap justify-center gap-6">
-        {items.map((product, i) => (
-          <div key={product.id ?? i} className="w-[160px] sm:w-[190px] lg:w-[210px]">
-            <ProductCard product={product} rank={i + 1} />
-          </div>
+      {/* Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+        {items.map((p, i) => (
+          <ProductCard key={p.id} product={p} rank={i + 1} />
         ))}
       </div>
-
-      {items.length === 0 && (
-        <p className="text-center text-slate-400 mt-10">No hay productos para mostrar.</p>
-      )}
     </section>
   );
 }

@@ -9,19 +9,24 @@ import ExploreCategories from "../components/ExploreCategories"
 import RecentlyViewedSection from "../components/RecentlyViewed"
 import CommunityReviews from "../components/CommunityReviews"
 
-// 👇 Importa los banners de promo
-import promoSlides from "../data/promoSlides"
+// Datos estáticos actuales
+import recommended from "../data/home/recommended"
+import reviews from "../data/home/reviews"
+import { DISCOUNTS } from "../data/discounts"
 
-// 👇 Importa las reseñas de la comunidad
-import sampleReviews from "../data/communityReviews"
+// Selectores (API-ready)
+import { getFeaturedOffers } from "../data/home/offers"
+import { getBestSellers } from "../data/home/bestSellers"
+import { getNewReleases } from "../data/home/newReleases"
+import events from "../data/home/events"
 
 export default function Home() {
   const { products, user } = useShop()
 
-  // Productos organizados por secciones
-  const offers = products.slice(0, 8)
-  const bestSellers = products.slice(0, 5)
-  const newReleases = products.filter((p) => p.isNew)
+  // 👉 Usamos funciones separadas (listo para API)
+  const offers = getFeaturedOffers(products, DISCOUNTS, 8)
+  const bestSellers = getBestSellers(products, 5)
+  const newReleases = getNewReleases(products)
 
   return (
     <section className="space-y-20">
@@ -29,19 +34,27 @@ export default function Home() {
       <Hero />
 
       {/* 2. Ofertas */}
-      <OffersScroller offers={offers} />
+      <section id="ofertas">
+        <OffersScroller offers={offers} />
+      </section>
 
       {/* 3. Más vendidos */}
-      <BestSellers products={bestSellers} />
+      <section id="mas-vendidos">
+        <BestSellers products={bestSellers} />
+      </section>
 
       {/* 4. Novedades */}
-      <NewReleases products={newReleases} />
+      <section id="novedades">
+        <NewReleases products={newReleases} />
+      </section>
 
       {/* 5. Eventos */}
-      <UpcomingEvents events />
+      <section id="eventos">
+        <UpcomingEvents events={events} />
+      </section>
 
       {/* 6. Recomendados */}
-      <Recommended allProducts={products} promoSlides={promoSlides} user={user} />
+      <Recommended allProducts={products} recommended={recommended} user={user} />
 
       {/* 7. Explorar categorías */}
       <ExploreCategories />
@@ -50,7 +63,7 @@ export default function Home() {
       <RecentlyViewedSection />
 
       {/* 9. Reseñas comunidad */}
-      <CommunityReviews reviews={sampleReviews} />
+      <CommunityReviews reviews={reviews} />
     </section>
   )
 }

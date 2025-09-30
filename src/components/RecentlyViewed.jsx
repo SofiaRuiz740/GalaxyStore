@@ -1,15 +1,26 @@
-import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
+import { useRecentlyViewed } from "../hooks/useRecentlyViewed"
+import { useShop } from "../store/ShopContext"
 
 export default function RecentlyViewedSection() {
-  const [products, setProducts] = useState([])
+  const { items } = useRecentlyViewed()
+  const { products } = useShop()
 
-  useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem("recentlyViewed") || "[]")
-    setProducts(stored)
-  }, [])
+  // ✅ Validamos que los productos existan en el catálogo
+  const validItems = items
+    .map((p) => products.find((prod) => prod.id === p.id))
+    .filter(Boolean)
 
-  if (!products.length) return null
+  if (!validItems.length) {
+    return (
+      <section className="my-20">
+        <h3 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-400 to-indigo-600 bg-clip-text text-transparent">
+          👀 Vistos recientemente
+        </h3>
+        <p className="text-gray-400">Aún no has visto ningún producto.</p>
+      </section>
+    )
+  }
 
   return (
     <section className="my-20">
@@ -17,10 +28,10 @@ export default function RecentlyViewedSection() {
         👀 Vistos recientemente
       </h3>
       <div className="flex gap-4 overflow-x-auto no-scrollbar">
-        {products.map((p) => (
+        {validItems.map((p) => (
           <Link
             key={p.id}
-            to={`/productos/${p.id}`}
+            to={`/producto/${p.id}`}
             className="min-w-[200px] bg-gray-800/40 border border-white/10 rounded-xl p-4 flex-shrink-0 hover:bg-gray-800 transition"
           >
             <img

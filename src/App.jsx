@@ -16,6 +16,12 @@ import Wishlist from "./pages/Wishlist.jsx"
 import NotFound from "./pages/NotFound.jsx"
 import Footer from "./components/Footer"
 
+import Upcoming from "./pages/Upcoming.jsx"
+import UpcomingDetail from "./pages/UpcomingDetail.jsx"
+import Reviews from "./pages/Reviews.jsx"
+import ReviewDetail from "./pages/ReviewDetail.jsx"
+import Promos from "./pages/Promos.jsx"
+
 export default function App() {
   return (
     <AuthProvider>
@@ -23,16 +29,38 @@ export default function App() {
         <Navbar />
         <main className="pt-20">
           <Routes>
+            {/* Home */}
             <Route path="/" element={<Home />} />
+
+            {/* Productos */}
             <Route path="/productos" element={<Products />} />
             <Route path="/producto/:id" element={<ProductDetail />} />
-            <Route path="/carrito" element={<Cart />} />
+
+            {/* Ofertas */}
             <Route path="/ofertas" element={<Offers />} />
+
+            {/* Próximamente */}
+            <Route path="/proximamente" element={<Upcoming />} />
+            <Route path="/proximamente/:id" element={<UpcomingDetail />} />
+
+            {/* Reseñas */}
+            <Route path="/reviews" element={<Reviews />} />
+            <Route path="/reviews/:id" element={<ReviewDetail />} />
+
+            {/* Promos */}
+            <Route path="/promos" element={<Promos />} />
+
+            {/* Carrito, pagos y usuario */}
+            <Route path="/carrito" element={<Cart />} />
+            <Route path="/pago" element={<Checkout />} />
+            <Route path="/pago/exito" element={<PaymentSuccess />} />
+            <Route path="/wishlist" element={<Wishlist />} />
+
+            {/* Auth */}
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Register />} />
-            <Route path="/pago" element={<Checkout />} />
-            <Route path="/wishlist" element={<Wishlist />} />
-            <Route path="/pago/exito" element={<PaymentSuccess />} />
+
+            {/* Not found */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
