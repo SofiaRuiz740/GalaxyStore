@@ -1,53 +1,85 @@
-/* Estilos específicos para el componente App */
-#root {
-  min-height: 100vh;
-  background: #0B0B14;
-  color: #E5E7EB;
+/* === BARRA DE BÚSQUEDA GALÁCTICA === */
+form[role="search"] input {
+  background: linear-gradient(145deg, rgba(15, 15, 35, 0.9), rgba(25, 25, 55, 0.95));
+  border: 1.5px solid rgba(138, 90, 255, 0.35);
+  border-radius: 0.6rem; /* mantiene la forma original */
+  color: #f1f1ff;
+  width: 100%;
+  padding: 0.7rem 1rem 0.7rem 2.8rem; /* espacio para la lupa */
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 6px rgba(147, 51, 234, 0.15);
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+form[role="search"] input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.02em;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+form[role="search"] input:focus {
+  outline: none;
+  border-color: transparent;
+  border-image: linear-gradient(90deg, #3b82f6, #a855f7, #f472b6) 1;
+  border-image-slice: 1;
+  background: linear-gradient(145deg, rgba(25, 25, 65, 0.95), rgba(40, 25, 80, 0.95));
+  box-shadow: inset 0 0 10px rgba(168, 85, 247, 0.25);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* === LUPA — bien alineada === */
+form[role="search"] svg {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #a78bfa; /* tono violeta suave */
+  pointer-events: none;
+  transition: color 0.3s ease;
 }
 
-.card {
-  padding: 2em;
+form[role="search"]:focus-within svg {
+  color: #f472b6; /* resalta al enfocar */
 }
 
-.read-the-docs {
-  color: #888;
+/* === ICONOS GALÁCTICOS (wishlist / user / carrito) === */
+header .group div,
+header button.p-2 {
+  border-radius: 50%;
+  background: rgba(25, 20, 45, 0.7);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  padding: 0.5rem;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Estilos adicionales para componentes específicos */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+header .group div:hover,
+header button:hover {
+  transform: translateY(-2px) scale(1.08);
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(59, 130, 246, 0.3));
+  border-color: rgba(217, 70, 239, 0.7);
+  box-shadow: 0 0 16px rgba(217, 70, 239, 0.35),
+              0 0 24px rgba(59, 130, 246, 0.25);
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+/* === ICONOS INTERNOS === */
+header .group svg,
+header button svg {
+  color: #f3f4f6;
+  transition: color 0.3s ease;
 }
 
+header .group:hover svg,
+header button:hover svg {
+  color: #f9a8d4;
+}
+
+/* === CONTADORES === */
+header span.absolute {
+  background: linear-gradient(135deg, #ec4899, #6366f1);
+  color: #0b0c22;
+  font-weight: 700;
+  font-size: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}

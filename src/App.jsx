@@ -1,72 +1,182 @@
-import { Routes, Route } from "react-router-dom"
-import { AuthProvider } from "./store/AuthContext"
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./store/AuthContext";
+import { ShopProvider } from "./store/ShopContext";
 
-import Navbar from "./components/Navbar.jsx"
-import Home from "./pages/Home.jsx"
-import Products from "./pages/Products.jsx"
-import ProductDetail from "./pages/ProductDetail.jsx"
-import Cart from "./pages/Cart.jsx"
-import Offers from "./pages/Offers.jsx"
-import Login from "./pages/Login.jsx"
-import Register from "./pages/Register.jsx"
-import Checkout from "./pages/Checkout.jsx"
-import Chatbot from "./components/Chatbot.jsx"
-import PaymentSuccess from "./pages/PaymentSuccess.jsx"
-import Wishlist from "./pages/Wishlist.jsx"
-import NotFound from "./pages/NotFound.jsx"
-import Footer from "./components/Footer"
+// 🧩 Layout principal
+import TopHeader from "./components/layout/TopHeader";
+import MainNavbar from "./components/layout/MainNavbar";
+import Footer from "./components/layout/Footer";
+import Chatbot from "./components/layout/Chatbot";
 
-import Upcoming from "./pages/Upcoming.jsx"
-import UpcomingDetail from "./pages/UpcomingDetail.jsx"
-import Reviews from "./pages/Reviews.jsx"
-import ReviewDetail from "./pages/ReviewDetail.jsx"
-import Promos from "./pages/Promos.jsx"
+// 🏠 Páginas base
+import Home from "./pages/core/Home";
+import NotFound from "./pages/core/NotFound";
+
+// 👤 Usuario
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+import ResetPassword from "./pages/auth/ResetPassword";
+
+// 🎮 Catálogo principal
+import Products from "./pages/catalog/Products";
+import ProductDetail from "./pages/catalog/ProductDetail";
+
+// 🎮 Catálogo extendido
+import GenreView from "./pages/catalog/GenreView";
+import PlatformView from "./pages/catalog/PlatformView";
+import ModeView from "./pages/catalog/ModeView";
+import ExploreAll from "./pages/catalog/ExploreAll";
+import ExploreNew from "./pages/catalog/ExploreNew";
+import ExploreBestSellers from "./pages/catalog/ExploreBestSellers";
+
+// 💳 Checkout
+import Cart from "./pages/checkout/Cart";
+import Checkout from "./pages/checkout/Checkout";
+import PaymentSuccess from "./pages/checkout/PaymentSuccess";
+import Wishlist from "./pages/checkout/Wishlist";
+import PrivateRoute from "./routes/PrivateRoute";
+
+// 📚 Biblioteca
+import Library from "./pages/library/Library";
+import MyGames from "./pages/library/MyGames";
+
+// 🌐 Comunidad
+import Community from "./pages/community/Community";
+import Reviews from "./pages/community/Reviews";
+import Upcoming from "./pages/community/Upcoming";
+import UpcomingDetail from "./pages/community/UpcomingDetail"; // ✅ corregido (singular)
+
+// 💰 Ofertas
+import Offers from "./pages/offers/Offers";
+import OffersWeek from "./pages/offers/OffersWeek";
+import FreeGames from "./pages/offers/FreeGames";
+import Promos from "./pages/offers/Promos";
+import MegaDiscounts from "./pages/offers/MegaDiscounts";
+
+// 🆘 Soporte
+import SupportCenter from "./pages/support/SupportCenter";
+import SupportFAQ from "./pages/support/SupportFAQ";
+import SupportRefunds from "./pages/support/SupportRefunds";
+import SupportStatus from "./pages/support/SupportStatus";
+import SupportContact from "./pages/support/SupportContact";
 
 export default function App() {
   return (
     <AuthProvider>
-      <div className="min-h-screen bg-gray-900 text-white">
-        <Navbar />
-        <main className="pt-20">
-          <Routes>
-            {/* Home */}
-            <Route path="/" element={<Home />} />
+      <Router>
+        <ShopProvider>
+          <div className="min-h-screen bg-[#0b0c22] text-white flex flex-col overflow-x-hidden w-full">
+            {/* 🧭 Layout general */}
+            <TopHeader />
+            <MainNavbar />
 
-            {/* Productos */}
-            <Route path="/productos" element={<Products />} />
-            <Route path="/producto/:id" element={<ProductDetail />} />
+            <main className="flex-grow pt-28 w-full max-w-7xl mx-auto px-4">
+              <Routes>
 
-            {/* Ofertas */}
-            <Route path="/ofertas" element={<Offers />} />
+                {/* 🏠 BASE */}
+                <Route path="/" element={<Home />} />
+                <Route path="*" element={<NotFound />} />
 
-            {/* Próximamente */}
-            <Route path="/proximamente" element={<Upcoming />} />
-            <Route path="/proximamente/:id" element={<UpcomingDetail />} />
+                {/* 👤 USUARIO */}
+                <Route path="/iniciar-sesion" element={<Login />} />
+                <Route path="/registro" element={<Register />} />
+                <Route path="/recuperar" element={<ForgotPassword />} />
+                <Route path="/restablecer" element={<ResetPassword />} />
 
-            {/* Reseñas */}
-            <Route path="/reviews" element={<Reviews />} />
-            <Route path="/reviews/:id" element={<ReviewDetail />} />
+                {/* 🎮 CATÁLOGO PRINCIPAL */}
+                <Route path="/catalogo" element={<Products />} />
+                <Route path="/catalogo/producto/:id" element={<ProductDetail />} />
 
-            {/* Promos */}
-            <Route path="/promos" element={<Promos />} />
+                {/* 🎮 CATÁLOGO EXTENDIDO */}
+                <Route path="/catalogo/genero/:genre" element={<GenreView />} />
+                <Route path="/catalogo/plataforma/:platform" element={<PlatformView />} />
+                <Route path="/catalogo/modo/:mode" element={<ModeView />} />
+                <Route path="/catalogo/explorar/todos" element={<ExploreAll />} />
+                <Route path="/catalogo/explorar/novedades" element={<ExploreNew />} />
+                <Route path="/catalogo/explorar/mas-vendidos" element={<ExploreBestSellers />} />
 
-            {/* Carrito, pagos y usuario */}
-            <Route path="/carrito" element={<Cart />} />
-            <Route path="/pago" element={<Checkout />} />
-            <Route path="/pago/exito" element={<PaymentSuccess />} />
-            <Route path="/wishlist" element={<Wishlist />} />
+                {/* 💳 CHECKOUT (PROTEGIDO) */}
+                <Route
+                  path="/carrito"
+                  element={
+                    <PrivateRoute>
+                      <Cart />
+                    </PrivateRoute>
+                  }
+                />
+                <Route
+                  path="/pago"
+                  element={
+                    <PrivateRoute>
+                      <Checkout />
+                    </PrivateRoute>
+                  }
+                />
+                <Route
+                  path="/pago-exitoso"
+                  element={
+                    <PrivateRoute>
+                      <PaymentSuccess />
+                    </PrivateRoute>
+                  }
+                />
+                <Route
+                  path="/lista-deseos"
+                  element={
+                    <PrivateRoute>
+                      <Wishlist />
+                    </PrivateRoute>
+                  }
+                />
 
-            {/* Auth */}
-            <Route path="/login" element={<Login />} />
-            <Route path="/registro" element={<Register />} />
+                {/* 📚 BIBLIOTECA (PROTEGIDO) */}
+                <Route
+                  path="/biblioteca"
+                  element={
+                    <PrivateRoute>
+                      <Library />
+                    </PrivateRoute>
+                  }
+                />
+                <Route
+                  path="/biblioteca/mis-juegos"
+                  element={
+                    <PrivateRoute>
+                      <MyGames />
+                    </PrivateRoute>
+                  }
+                />
 
-            {/* Not found */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-        <Footer />
-        <Chatbot />
-      </div>
+                {/* 🌐 COMUNIDAD */}
+                <Route path="/comunidad" element={<Community />} />
+                <Route path="/comunidad/resenas" element={<Reviews />} />
+                <Route path="/comunidad/eventos" element={<Upcoming />} />
+                <Route path="/comunidad/evento/:id" element={<UpcomingDetail />} /> {/* ✅ RUTA SINGULAR */}
+
+                {/* 💰 OFERTAS */}
+                <Route path="/ofertas" element={<Offers />} />
+                <Route path="/ofertas/semana" element={<OffersWeek />} />
+                <Route path="/ofertas/gratis" element={<FreeGames />} />
+                <Route path="/ofertas/promociones" element={<Promos />} />
+                <Route path="/ofertas/mega" element={<MegaDiscounts />} />
+
+                {/* 🆘 SOPORTE */}
+                <Route path="/soporte" element={<SupportCenter />} />
+                <Route path="/soporte/centro" element={<SupportCenter />} />
+                <Route path="/soporte/preguntas-frecuentes" element={<SupportFAQ />} />
+                <Route path="/soporte/reembolsos" element={<SupportRefunds />} />
+                <Route path="/soporte/estado" element={<SupportStatus />} />
+                <Route path="/soporte/contacto" element={<SupportContact />} />
+
+              </Routes>
+            </main>
+
+            <Footer />
+            <Chatbot />
+          </div>
+        </ShopProvider>
+      </Router>
     </AuthProvider>
-  )
+  );
 }

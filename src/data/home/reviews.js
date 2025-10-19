@@ -1,23 +1,29 @@
-// src/data/home/reviews.js
-const reviews = [
+export const reviews = [
   {
     id: "1",
-    user: "Carlos",
-    comment: "¡Juego increíble! Me tuvo horas pegado a la pantalla.",
+    title: "Una experiencia galáctica",
+    author: "LunaGamer",
+    date: "2025-09-20",
+    content:
+      "GalaxyStore se ha convertido en mi plataforma favorita. Las ofertas son geniales y la interfaz es muy intuitiva.",
     rating: 5,
   },
   {
     id: "2",
-    user: "María",
-    comment: "Muy entretenido, aunque la curva de dificultad es alta.",
+    title: "Excelente catálogo de juegos indie",
+    author: "PixelHero",
+    date: "2025-09-22",
+    content:
+      "Me encanta poder descubrir títulos indie que no veía en otras tiendas. Gran trabajo con las recomendaciones personalizadas.",
     rating: 4,
   },
   {
     id: "3",
-    user: "Lucía",
-    comment: "Gráficos espectaculares y una historia atrapante.",
+    title: "Soporte rápido y eficaz",
+    author: "DarkNova",
+    date: "2025-10-01",
+    content:
+      "Tuve un problema con una compra y el equipo de soporte lo resolvió en menos de 24 horas. ¡Excelente servicio!",
     rating: 5,
   },
-]
-
-export default reviews
+];
